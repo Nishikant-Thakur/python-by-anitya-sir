@@ -1,0 +1,142 @@
+# Bank Counter Queue Simulation
+
+## Student Details
+
+- Name: Nishikant Thakur
+- Registration ID: GF202569570
+- Group: P6
+- Question Set: P6-Q26
+- Subject: Python Application Programming
+- Subject Code: CSU1162
+- University: Shoolini University
+
+## Problem Statement
+
+The purpose of this project is to determine whether a bank
+requires one cashier or two cashiers to handle customer
+traffic between 10 AM and 12 noon.
+
+The program simulates 60 customers and compares their
+waiting times using single-counter and two-counter systems.
+
+## Technologies Used
+
+- Python
+- NumPy
+- Pandas
+- Matplotlib
+
+## Input Parameters
+
+| Parameter | Value |
+|---|---|
+| Number of customers | 60 |
+| Random seed | 7 |
+| Mean inter-arrival time | 2 minutes |
+| Mean service time | 1.8 minutes |
+| Number of counters | 1 and 2 |
+| Waiting time threshold | 5 minutes |
+
+## Explanation of Code Execution
+
+### 1. Importing Libraries
+
+NumPy is used to generate random arrival and service times.
+Pandas is used for statistical analysis.
+Matplotlib is used to visualize the waiting times.
+
+### 2. Generating Customer Data
+
+The random number generator is initialized using
+np.random.default_rng(7).
+
+Inter-arrival times and service times are generated using
+an exponential distribution.
+
+The cumulative sum of inter-arrival times gives the
+arrival time of each customer.
+
+### 3. Single Counter Simulation
+
+Each customer waits until the previous customer finishes.
+
+- Start time = max(arrival time, previous finish time)
+- Waiting time = start time - arrival time
+- Finish time = start time + service time
+
+### 4. Two Counter Simulation
+
+Two counters are initialized with zero availability time.
+
+Each customer is assigned to the counter that becomes
+available first using np.argmin().
+
+The waiting time and counter availability are updated
+after serving each customer.
+
+### 5. Statistical Analysis
+
+The waiting times are stored in a Pandas DataFrame.
+
+The describe() function calculates the mean, standard
+deviation, minimum, maximum and quartiles.
+
+The percentage of customers waiting more than five
+minutes is also calculated.
+
+### 6. Data Visualization
+
+Overlapping histograms are plotted using Matplotlib
+to compare waiting times for both counter systems.
+
+## How to Run the Program
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Nishikant-Thakur/python-by-anitya-sir.git
+```
+
+### Step 2: Open the Project Folder
+
+```bash
+cd python-by-anitya-sir
+```
+
+### Step 3: Install Required Libraries
+
+```bash
+python -m pip install numpy pandas matplotlib
+```
+
+### Step 4: Execute the Python Program
+
+```bash
+python GF202569570_P6-Q26.py
+```
+
+## Program Results
+
+| Measurement | One Counter | Two Counters |
+|---|---:|---:|
+| Total customers | 60 | 60 |
+| Average waiting time | 6.552 min | 0.365 min |
+| Maximum waiting time | 17.643 min | 2.978 min |
+| Standard deviation | 5.278 | 0.738 |
+| Waiting more than 5 minutes | 48.33% | 0.00% |
+
+## Output Visualization
+
+![Waiting Time Histogram](GF202569570_P6-Q26_Waiting_Histogram.png)
+
+## Conclusion
+
+The simulation shows that two counters significantly
+reduce customer waiting times.
+
+With one counter, 29 out of 60 customers wait more
+than five minutes. With two counters, no customer
+waits more than five minutes.
+
+Therefore, a second counter is recommended for
+the simulated customer demand.
